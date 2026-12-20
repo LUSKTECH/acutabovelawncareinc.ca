@@ -68,7 +68,7 @@ export default function ScrollReveal() {
     // `pathname` is intentionally unread in the body: it exists only to
     // re-run this effect on client-side navigation (see the doc comment
     // above), which is exactly what "extra effect dependencies" flags.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, react/exhaustive-effect-dependencies
   }, [pathname]);
 
   return null;

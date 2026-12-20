@@ -52,7 +52,7 @@ export default function Lightbox({ items, openIndex, onClose, onPrev, onNext }: 
       lastFocusedRef.current?.focus?.();
     };
     // Intentionally only run when transitioning open ↔ closed.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps, react/exhaustive-effect-dependencies
   }, [openIndex === null]);
 
   // Lock background scroll while open.
