@@ -6,7 +6,6 @@ Configure these under **Settings → Secrets and variables → Actions** on the 
 | --------------------- | -------------------------- | ----------------------------------------------------------- |
 | `CODECOV_TOKEN`       | `ci.yml` (coverage upload) | https://app.codecov.io/ → add repo → upload token           |
 | `SNYK_TOKEN`          | `security.yml`             | https://app.snyk.io/account → Auth token                    |
-| `SONAR_TOKEN`         | `sonarcloud.yml`           | https://sonarcloud.io/account/security                      |
 | `DISCORD_WEBHOOK_URL` | `discord-notify.yml`       | Discord server → channel settings → Integrations → Webhooks |
 
 `GITHUB_TOKEN` is provided automatically by GitHub; no setup needed.

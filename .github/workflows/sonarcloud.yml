@@ -15,6 +15,9 @@ jobs:
     name: SonarQube
     runs-on: ubuntu-26.04
     if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,7 +33,9 @@ jobs:
       - name: Generate coverage for SonarQube
         run: npm run test:coverage
 
+      - name: Authenticate to SonarQube Cloud
+        # nosemgrep: generic.secrets.security.detected-sonarqube-docs-api-key.detected-sonarqube-docs-api-key
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
